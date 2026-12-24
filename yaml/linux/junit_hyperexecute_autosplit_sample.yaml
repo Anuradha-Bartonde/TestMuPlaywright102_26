@@ -1,0 +1,49 @@
+---
+version: 0.1
+globalTimeout: 150
+testSuiteTimeout: 150
+testSuiteStep: 150
+
+runson: linux
+
+autosplit: true
+retryOnFailure: false
+
+maxRetries: 1
+concurrency: 3
+
+env:
+  # PAT: ${{ .secrets.testKey }}
+  TARGET_OS: linux
+
+cacheKey: '{{ checksum "pom.xml" }}'
+cacheDirectories:
+  - .m2
+
+shell: bash
+
+pre:
+  # install playwright version to be used.
+  - npm install playwright@1.49.0 --save-exact
+  # Download and install packages in the CACHE_DIR.
+  # Skip execution of the tests in the pre step
+  - mvn -Dmaven.repo.local=./.m2 -Dmaven.test.skip=true clean install
+
+post:
+  - cat yaml/linux/junit_hyperexecute_autosplit_sample.yaml
+
+mergeArtifacts: true
+
+uploadArtefacts:
+ - name: Surefire-Report
+   path:
+    - target/surefire-reports/**
+
+testDiscovery:
+  type: raw
+  mode: dynamic
+  command: grep -rl '@Test' src/test/java | awk -F'/' '{print substr($NF, 1, length($NF)-5)}'
+
+testRunnerCommand: mvn -Dplatname=linux -Dmaven.repo.local=./.m2 -Dtest=$test test surefire-report:report
+
+jobLabel: [playwright-Junit, linux, autosplit] 

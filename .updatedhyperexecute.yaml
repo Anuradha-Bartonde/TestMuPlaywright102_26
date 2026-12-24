@@ -1,0 +1,194 @@
+accessibilityJob: false
+alwaysRunPostSteps: false
+appium: null
+autosplit: true
+betaFeature:
+    setPartiallyCompletedAsCompleted: false
+cacheDirectories:
+    - .m2
+cacheKey: '{{ checksum "pom.xml" }}'
+captureScreenRecordingForScenarios: false
+codeDirectory: TestMuPlaywright102_2026
+collectLocalGitData: true
+combineTasksInMatrixMode: false
+concurrency: 2
+cypress: false
+differentialUpload:
+    enabled: false
+    forcedDisabled: false
+    ttlHours: null
+dynamicAllocation: false
+env:
+    TARGET_OS: Windows 10
+errorCategorizedOnFailureOnly: false
+framework:
+    additional_args: null
+    args:
+        appId: ""
+        appPath: ""
+        artifacts: false
+        autoGrantPermissions: false
+        avoidAppLaunch: false
+        customData: {}
+        darkMode: false
+        deviceSelectionStrategy: ""
+        devices: []
+        disableReleaseDevice: false
+        enableBluetooth: false
+        enableResultBundle: false
+        filters:
+            attributes: []
+        fixedIP: ""
+        isRealMobile: null
+        isVirtualDevice: false
+        language: ""
+        locale: ""
+        localhost: false
+        minorOsVersion: false
+        mitmProxy: false
+        mobileDC: null
+        networkHar: false
+        networkLogsOptions:
+            captureContent: false
+            excludeHosts: []
+            includeHosts: []
+        orientation: ""
+        otherApps: []
+        platformName: ""
+        playwrightRD: false
+        preservedDevice: false
+        queueTimeout: 0
+        shards:
+            mappings: []
+        skipInstall: false
+        skipUninstallPreviousBuild: false
+        skipXMLOnRun: false
+        smartUI: null
+        testRemarks: false
+        testSuiteAppId: ""
+        testSuitePath: ""
+        uninstallPreviousBuild: false
+        xcTestPlanId: ""
+        xcTestPlanPath: ""
+    baseCommand: ""
+    defaultReports: false
+    discoveryFlags: []
+    discoveryMode: ""
+    discoveryType: ""
+    downloadURL: ""
+    flags: []
+    isTestNGXMLSuite: false
+    licenseKey: ""
+    name: ""
+    runnerFlags: []
+    toscaArgs: null
+    userdefinediscovery: false
+    version: ""
+    workingDirectory: ""
+globalPost:
+    commands: []
+    completed: false
+    disableEmail: false
+    downloadArtifacts: false
+    email:
+        linkValidity: 0
+        metaInfo: []
+        templatePath: ""
+        to: []
+    mode: ""
+    runson: ""
+    shell: ""
+    workingDirectory: ""
+globalPre:
+    commands: []
+    completed: false
+    location: ""
+    maxRetries: 0
+    mode: ""
+    runson: ""
+    shell: ""
+    type: ""
+    workingDirectory: ""
+    yamlPath: null
+globalTimeout: 150
+jobID: 098bf273-534c-4396-9c4d-a4f981bab253
+jobLabel:
+    - playwright-Junit
+    - win
+    - autosplit
+key: '********'
+localHTTPProxy: ""
+ltOptions: {}
+maxRetries: 1
+maxRetriesPreSteps: 0
+mergeArtifacts: true
+meta: {}
+onpremEnv: ""
+platformConfig: null
+post:
+    - cat yaml/win/junit_hyperexecute_autosplit_sample.yaml
+postDirectives:
+    commands:
+        - cat yaml/win/junit_hyperexecute_autosplit_sample.yaml
+    shell: ""
+    workingDirectory: ""
+pre:
+    - npm install playwright@1.23.0 --save-exact
+    - mvn -Dmaven.repo.local=./.m2 -Dmaven.test.skip=true clean install
+preDirectives:
+    commands:
+        - npm install playwright@1.23.0 --save-exact
+        - mvn -Dmaven.repo.local=./.m2 -Dmaven.test.skip=true clean install
+    maxRetries: 0
+    shell: ""
+    workingDirectory: ""
+project:
+    id: 01M8M8K6K5WH5RKN88MEXXKR45
+    name: LambdaTest Default Project
+    type: custom
+projectpath: ""
+regionConfig:
+    storage:
+        enabled: false
+        name: ""
+        platform: azure
+        region: ""
+    vm: []
+retryOnFailure: true
+runson: win
+runtime:
+    language: java
+    version: "21"
+    addons: []
+    opts: {}
+slackChannel: ""
+sourcePayload:
+    verifySSL: true
+sprofilePath: ""
+storageType: ""
+testDiscovery:
+    command: Get-ChildItem -Path src\test\java -Recurse -Filter '*.java' | Where-Object { Select-String -Path $_.FullName -Pattern '^\s*@Test(\s|\(|$)' -Quiet } | ForEach-Object { $_.BaseName }
+    mode: remote
+    type: raw
+testRunnerCommand: mvn test `-Dplatname=win `-Dmaven.repo.local=./.m2 `-Dplatname=win `-Dtest=$test surefire-report:report
+testSuiteStep: 150
+testSuiteTimeout: 90
+testSuites: []
+testType: playwright
+triggerMode: false
+triggerSource: CLI
+tunnelOpts:
+    testsPerTunnel: 10
+unzipPayload: false
+uploadArtefacts:
+    - email:
+        linkValidity: 0
+        metaInfo: []
+        to: []
+      name: Surefire-Report
+      path:
+        - target/surefire-reports/**
+user: anuradhabartonde
+version: "0.1"
+waitForArtefactsUpload: false
+whiteLabelProductTag: ""

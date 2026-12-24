@@ -1,0 +1,57 @@
+---
+version: 0.1
+globalTimeout: 150
+testSuiteTimeout: 90
+testSuiteStep: 150
+
+runson: win
+
+runtime: 
+  language: java
+  version: 21
+
+
+autosplit: true
+retryOnFailure: true
+
+maxRetries: 1
+concurrency: 2
+
+env:
+  TARGET_OS: Windows 10
+
+# Dependency caching for Windows
+cacheKey: '{{ checksum "pom.xml" }}'
+cacheDirectories:
+  - .m2
+
+# shell: bash
+
+pre:
+ # install playwright version to be used.
+  - npm install playwright@1.23.0 --save-exact
+  # Download and install packages in the .m2 folder.
+  # Skip execution of the tests in the pre step
+  - mvn -Dmaven.repo.local=./.m2 -Dmaven.test.skip=true clean install
+
+post:
+  - cat yaml/win/junit_hyperexecute_autosplit_sample.yaml
+
+mergeArtifacts: true
+
+uploadArtefacts:
+ - name: Surefire-Report
+   path:
+    - target/surefire-reports/**
+
+testDiscovery:
+  type: raw
+  mode: remote
+  command: >-
+    Get-ChildItem -Path src\test\java -Recurse -Filter '*.java' |
+    Where-Object { Select-String -Path $_.FullName -Pattern '^\s*@Test(\s|\(|$)' -Quiet } |
+    ForEach-Object { $_.BaseName }
+
+testRunnerCommand:  mvn test `-Dplatname=win `-Dmaven.repo.local=./.m2 `-Dplatname=win `-Dtest=$test surefire-report:report
+
+jobLabel: [playwright-Junit, win, autosplit] 
