@@ -1,57 +1,39 @@
 ---
 version: 0.1
-globalTimeout: 150
-testSuiteTimeout: 90
-testSuiteStep: 150
-
 runson: win
 
-runtime: 
+runtime:
   language: java
   version: 21
 
-
 autosplit: true
-retryOnFailure: true
-
-maxRetries: 1
 concurrency: 2
 
-env:
-  TARGET_OS: Windows 10
-
-# Dependency caching for Windows
 cacheKey: '{{ checksum "pom.xml" }}'
 cacheDirectories:
   - .m2
 
-# shell: bash
-
 pre:
- # install playwright version to be used.
-  - npm install playwright@1.23.0 --save-exact
-  # Download and install packages in the .m2 folder.
-  # Skip execution of the tests in the pre step
+  - npm install --no-save playwright@1.49.0
   - mvn -Dmaven.repo.local=./.m2 -Dmaven.test.skip=true clean install
-
-post:
-  - cat yaml/win/junit_hyperexecute_autosplit_sample.yaml
-
-mergeArtifacts: true
-
-uploadArtefacts:
- - name: Surefire-Report
-   path:
-    - target/surefire-reports/**
+  # Uncomment the line below if your tests launch local browsers instead of remote CDP WebSocket URLs:
+  # - mvn -Dmaven.repo.local=./.m2 exec:java -e -D exec.mainClass=com.microsoft.playwright.CLI -D exec.args="install"
 
 testDiscovery:
   type: raw
   mode: remote
-  command: >-
-    Get-ChildItem -Path src\test\java -Recurse -Filter '*.java' |
-    Where-Object { Select-String -Path $_.FullName -Pattern '^\s*@Test(\s|\(|$)' -Quiet } |
-    ForEach-Object { $_.BaseName }
+  command: powershell.exe -NoProfile -NonInteractive -Command Get-ChildItem -Path src\test\java\Testcases -Recurse -Filter Scenario*Test.java -File -Name
 
-testRunnerCommand:  mvn test `-Dplatname=win `-Dmaven.repo.local=./.m2 `-Dplatname=win `-Dtest=$test surefire-report:report
+testRunnerCommand: mvn test surefire-report:report "-Dmaven.repo.local=./.m2" "-Dtest=$test" "-DfailIfNoTests=true"
 
-jobLabel: [playwright-Junit, win, autosplit] 
+mergeArtifacts: true
+
+uploadArtefacts:
+ - name: Surefire Report
+   path:
+    - target/surefire-reports/**
+
+retryOnFailure: true
+maxRetries: 1
+
+jobLabel: [playwright-java, win, autosplit]
