@@ -18,7 +18,7 @@ import java.util.regex.Pattern;
 
 @RunWith(DataProviderRunner.class)
 public class Scenario3Test extends BaseTest {
-  String testURL = "https://www.lambdatest.com/selenium-playground/input-form-demo";
+  String testURL = "https://www.testmuai.com/selenium-playground/";
 
   @Test
   @UseDataProvider(value = "getDefaultTestCapability", location = LTCapability.class)

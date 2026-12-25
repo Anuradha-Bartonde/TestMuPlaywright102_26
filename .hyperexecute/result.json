@@ -1,0 +1,199 @@
+{
+    "id": "a5b8a298-1681-473a-b91a-b60688c7664b",
+    "remark": "Job cancelled at scenario step. Platform level issue, please contact support.",
+    "created_at": "2026-12-25T05:28:37Z",
+    "update_at": "2026-12-25T05:34:12Z",
+    "global_timeout": 150,
+    "tunnel_name": "",
+    "start_time": "2026-12-25T05:28:46Z",
+    "end_time": "2026-12-25T05:34:12Z",
+    "summary": {
+        "total_time": 326000000000,
+        "execution_time": 326000000000,
+        "total_tasks": 3,
+        "build_time_consumed": 443000000000,
+        "jobTestExecutionTime": "2m3s",
+        "failed_tasks": 0,
+        "total_stage_info": {
+            "postrun": {
+                "StageFailedPercent": 33.333332,
+                "StagePassPercent": 66.666664,
+                "TotalStage": 3
+            },
+            "prerun": {
+                "StageFailedPercent": 0,
+                "StagePassPercent": 100,
+                "TotalStage": 3
+            },
+            "scenario": {
+                "StageFailedPercent": 33.333332,
+                "StagePassPercent": 66.666664,
+                "TotalStage": 3
+            }
+        },
+        "status": "failed",
+        "job_link": "https://hyperexecute.lambdatest.com/hyperexecute/task?jobId=a5b8a298-1681-473a-b91a-b60688c7664b"
+    },
+    "tasks": [
+        {
+            "id": "HYPW-3273389-1798176525154097447HKG",
+            "os": "win",
+            "status": "completed",
+            "remark": "completed",
+            "debug": false,
+            "created_at": "2026-12-25T05:28:45Z",
+            "update_at": "2026-12-25T05:30:48Z",
+            "start_time": "2026-12-25T05:28:46Z",
+            "end_time": "2026-12-25T05:30:48Z",
+            "group_number": 1,
+            "stages": [
+                {
+                    "id": "31f839b5-e1c7-44e1-a1e0-69f242947371",
+                    "type": "postrun",
+                    "status": "completed",
+                    "name": "post",
+                    "iteration": 0,
+                    "link": "post.log",
+                    "created_at": "2026-12-25T05:29:04Z",
+                    "started_at": "2026-12-25T05:30:48Z",
+                    "updated_at": "2026-12-25T05:30:48Z",
+                    "order": 4,
+                    "task_number": 1
+                },
+                {
+                    "id": "aae624d1-313a-4eaf-a894-4594ca066511",
+                    "type": "scenario",
+                    "status": "completed",
+                    "name": "mvn `-Dplatname=win `-Dmaven.repo.local=./.m2 `-Dtest=Scenario1Test test surefire-report:report",
+                    "iteration": 0,
+                    "link": "command.1.0.log",
+                    "created_at": "2026-12-25T05:29:04Z",
+                    "started_at": "2026-12-25T05:29:12Z",
+                    "updated_at": "2026-12-25T05:30:15Z",
+                    "order": 3,
+                    "task_number": 1
+                },
+                {
+                    "id": "dac9a1f7-59d4-4421-bbef-9bcc229b4924",
+                    "type": "prerun",
+                    "status": "completed",
+                    "name": "pre",
+                    "iteration": 0,
+                    "link": "pre.log",
+                    "created_at": "2026-12-25T05:28:49Z",
+                    "started_at": "2026-12-25T05:28:48Z",
+                    "updated_at": "2026-12-25T05:29:04Z",
+                    "order": 2,
+                    "task_number": 1
+                }
+            ]
+        },
+        {
+            "id": "HYPW-3273389-1798176525158177202AEL",
+            "os": "win",
+            "status": "completed",
+            "remark": "completed",
+            "debug": false,
+            "created_at": "2026-12-25T05:28:45Z",
+            "update_at": "2026-12-25T05:31:13Z",
+            "start_time": "2026-12-25T05:28:46Z",
+            "end_time": "2026-12-25T05:31:13Z",
+            "group_number": 2,
+            "stages": [
+                {
+                    "id": "0d8f1732-1849-4d53-8109-e6ec7dafd036",
+                    "type": "scenario",
+                    "status": "completed",
+                    "name": "mvn `-Dplatname=win `-Dmaven.repo.local=./.m2 `-Dtest=Scenario2Test test surefire-report:report",
+                    "iteration": 0,
+                    "link": "command.1.0.log",
+                    "created_at": "2026-12-25T05:29:02Z",
+                    "started_at": "2026-12-25T05:29:10Z",
+                    "updated_at": "2026-12-25T05:30:40Z",
+                    "order": 3,
+                    "task_number": 2
+                },
+                {
+                    "id": "0dc25cdc-e504-4ee3-a51b-b2ec8434d6b0",
+                    "type": "prerun",
+                    "status": "completed",
+                    "name": "pre",
+                    "iteration": 0,
+                    "link": "pre.log",
+                    "created_at": "2026-12-25T05:28:48Z",
+                    "started_at": "2026-12-25T05:28:48Z",
+                    "updated_at": "2026-12-25T05:29:02Z",
+                    "order": 2,
+                    "task_number": 2
+                },
+                {
+                    "id": "5771a504-080a-4295-9408-96830ac1e73f",
+                    "type": "postrun",
+                    "status": "completed",
+                    "name": "post",
+                    "iteration": 0,
+                    "link": "post.log",
+                    "created_at": "2026-12-25T05:29:02Z",
+                    "started_at": "2026-12-25T05:31:13Z",
+                    "updated_at": "2026-12-25T05:31:13Z",
+                    "order": 4,
+                    "task_number": 2
+                }
+            ]
+        },
+        {
+            "id": "HYPW-3273389-1798176525162407295UED",
+            "os": "win",
+            "status": "cancelled",
+            "remark": "Job cancelled at scenario step. Platform level issue, please contact support.",
+            "debug": false,
+            "created_at": "2026-12-25T05:28:45Z",
+            "update_at": "2026-12-25T05:34:12Z",
+            "start_time": "2026-12-25T05:31:18Z",
+            "end_time": "2026-12-25T05:34:12Z",
+            "group_number": 3,
+            "stages": [
+                {
+                    "id": "6b42020e-b8d4-44c0-9f41-6704c71df213",
+                    "type": "prerun",
+                    "status": "completed",
+                    "name": "pre",
+                    "iteration": 0,
+                    "link": "pre.log",
+                    "created_at": "2026-12-25T05:31:21Z",
+                    "started_at": "2026-12-25T05:31:20Z",
+                    "updated_at": "2026-12-25T05:31:32Z",
+                    "order": 2,
+                    "task_number": 3
+                },
+                {
+                    "id": "8a365fd9-9bfb-430a-b58b-f9cb5b53d497",
+                    "type": "scenario",
+                    "status": "cancelled",
+                    "name": "mvn `-Dplatname=win `-Dmaven.repo.local=./.m2 `-Dtest=Scenario3Test test surefire-report:report",
+                    "iteration": 0,
+                    "link": "command.1.0.log",
+                    "created_at": "2026-12-25T05:31:33Z",
+                    "started_at": "2026-12-25T05:31:40Z",
+                    "updated_at": "2026-12-25T05:33:39Z",
+                    "order": 3,
+                    "task_number": 3
+                },
+                {
+                    "id": "a35d1e77-1d79-46d0-a1d0-c6687115300a",
+                    "type": "postrun",
+                    "status": "cancelled",
+                    "name": "post",
+                    "iteration": 0,
+                    "link": "",
+                    "created_at": "2026-12-25T05:31:33Z",
+                    "started_at": "2026-12-25T05:34:12Z",
+                    "updated_at": "2026-12-25T05:34:12Z",
+                    "order": 4,
+                    "task_number": 3
+                }
+            ]
+        }
+    ],
+    "test_ids": null
+}

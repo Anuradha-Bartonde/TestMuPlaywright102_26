@@ -28,8 +28,7 @@ public class Scenario2Test extends BaseTest {
         try {
             driver = super.createConnection(capability);
             page = driver.getPage();
-            page.navigate(testURL);
-            Thread.sleep(200);
+            Thread.sleep(2000);
             page.setViewportSize(1900, 1050);
 
                      Thread.sleep(2000);
