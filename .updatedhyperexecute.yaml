@@ -1,178 +1,200 @@
-version: "0.1"
-user: anuradhabartonde
-key: '********'
-matrix: {classname: [Scenario1Test, Scenario2Test, Scenario3Test]}
-testSuites: ['mvn `-Dplatname=win `-Dmaven.repo.local=./.m2 `-Dtest=$classname test surefire-report:report']
-pre: [npm install playwright@1.49.0 --save-exact, mvn -Dmaven.repo.local=./.m2 -Dmaven.test.skip=true clean install]
-preDirectives:
-    commands: [npm install playwright@1.49.0 --save-exact, mvn -Dmaven.repo.local=./.m2 -Dmaven.test.skip=true clean install]
-    maxRetries: 0
-    shell: ""
-    workingDirectory: ""
-post: [cat yaml/win/junit_hyperexecute_matrix_sample.yaml]
-postDirectives:
-    commands: [cat yaml/win/junit_hyperexecute_matrix_sample.yaml]
-    shell: ""
-    workingDirectory: ""
-env:
-    TARGET_OS: Windows 10
-jobLabel:
-    - playwright-Junit
-    - win
-    - matrix
-runson: win
-concurrency: 2
-globalTimeout: 150
-tunnelOpts:
-    testsPerTunnel: 10
-testSuiteTimeout: 150
-testSuiteStep: 150
+accessibilityJob: false
+alwaysRunPostSteps: false
+appium: null
+betaFeature:
+    setPartiallyCompletedAsCompleted: false
 cacheDirectories:
     - .m2
 cacheKey: '{{ checksum "pom.xml" }}'
-retryOnFailure: true
-maxRetries: 1
-jobID: a5b8a298-1681-473a-b91a-b60688c7664b
-mergeArtifacts: true
-uploadArtefacts:
-    - name: Surefire Report
-      path:
-        - target/surefire-reports/**
-      email:
-        to: []
-        metaInfo: []
-        linkValidity: 0
+captureScreenRecordingForScenarios: false
 codeDirectory: TestMuPlaywright102_26
+collectLocalGitData: true
+combineTasksInMatrixMode: false
+concurrency: 3
+cypress: false
+differentialUpload:
+    enabled: false
+    forcedDisabled: false
+    ttlHours: null
+dynamicAllocation: false
+env:
+    TARGET_OS: Windows 10
+errorCategorizedOnFailureOnly: false
 framework:
-    name: ""
-    flags: []
-    discoveryFlags: []
-    discoveryMode: ""
-    discoveryType: ""
-    runnerFlags: []
-    workingDirectory: ""
-    isTestNGXMLSuite: false
-    defaultReports: false
+    additional_args: null
     args:
+        appId: ""
         appPath: ""
-        testSuitePath: ""
-        xcTestPlanPath: ""
-        shards:
-            mappings: []
+        artifacts: false
+        autoGrantPermissions: false
+        avoidAppLaunch: false
+        customData: {}
+        darkMode: false
+        deviceSelectionStrategy: ""
+        devices: []
+        disableReleaseDevice: false
+        enableBluetooth: false
+        enableResultBundle: false
         filters:
             attributes: []
-        devices: []
-        deviceSelectionStrategy: ""
-        appId: ""
-        testSuiteAppId: ""
-        xcTestPlanId: ""
-        skipXMLOnRun: false
-        skipInstall: false
-        disableReleaseDevice: false
-        platformName: ""
+        fixedIP: ""
         isRealMobile: null
-        avoidAppLaunch: false
-        queueTimeout: 0
-        uninstallPreviousBuild: false
+        isVirtualDevice: false
         language: ""
         locale: ""
-        orientation: ""
-        preservedDevice: false
-        fixedIP: ""
-        minorOsVersion: false
-        playwrightRD: false
-        mobileDC: null
-        skipUninstallPreviousBuild: false
-        isVirtualDevice: false
-        mitmProxy: false
         localhost: false
+        minorOsVersion: false
+        mitmProxy: false
+        mobileDC: null
         networkHar: false
-        artifacts: false
-        otherApps: []
-        customData: {}
-        smartUI: null
-        darkMode: false
-        testRemarks: false
-        autoGrantPermissions: false
         networkLogsOptions:
             captureContent: false
             excludeHosts: []
             includeHosts: []
-        enableResultBundle: false
-        enableBluetooth: false
-    additional_args: null
-    licenseKey: ""
-    userdefinediscovery: false
-    toscaArgs: null
-    version: ""
-    downloadURL: ""
+        orientation: ""
+        otherApps: []
+        platformName: ""
+        playwrightRD: false
+        preservedDevice: false
+        queueTimeout: 0
+        shards:
+            mappings: []
+        skipInstall: false
+        skipUninstallPreviousBuild: false
+        skipXMLOnRun: false
+        smartUI: null
+        testRemarks: false
+        testSuiteAppId: ""
+        testSuitePath: ""
+        uninstallPreviousBuild: false
+        xcTestPlanId: ""
+        xcTestPlanPath: ""
     baseCommand: ""
-cypress: false
-betaFeature:
-    setPartiallyCompletedAsCompleted: false
-testType: playwright
-triggerSource: CLI
-combineTasksInMatrixMode: false
-captureScreenRecordingForScenarios: false
-maxRetriesPreSteps: 0
-triggerMode: false
-sourcePayload:
-    verifySSL: true
-collectLocalGitData: true
-dynamicAllocation: false
-appium: null
-platformConfig: null
-differentialUpload:
-    enabled: false
-    ttlHours: null
-    forcedDisabled: false
-project:
-    id: 01M8M8K6K5WH5RKN88MEXXKR45
-    name: LambdaTest Default Project
-    type: custom
-meta: {}
-alwaysRunPostSteps: false
-errorCategorizedOnFailureOnly: false
-storageType: ""
-localHTTPProxy: ""
-regionConfig:
-    vm: []
-    storage:
-        region: ""
-        enabled: false
-        name: ""
-        platform: azure
-waitForArtefactsUpload: false
-unzipPayload: false
-projectpath: ""
-accessibilityJob: false
-globalPre:
-    mode: ""
-    commands: []
-    maxRetries: 0
-    shell: ""
+    defaultReports: false
+    discoveryFlags: []
+    discoveryMode: ""
+    discoveryType: ""
+    downloadURL: ""
+    flags: []
+    isTestNGXMLSuite: false
+    licenseKey: ""
+    name: ""
+    runnerFlags: []
+    toscaArgs: null
+    userdefinediscovery: false
+    version: ""
     workingDirectory: ""
-    completed: false
-    runson: ""
-    yamlPath: null
-    type: ""
-    location: ""
 globalPost:
-    mode: ""
     commands: []
+    completed: false
+    disableEmail: false
+    downloadArtifacts: false
+    email:
+        linkValidity: 0
+        metaInfo: []
+        templatePath: ""
+        to: []
+    mode: ""
+    runson: ""
     shell: ""
     workingDirectory: ""
+globalPre:
+    commands: []
     completed: false
+    location: ""
+    maxRetries: 0
+    mode: ""
     runson: ""
-    downloadArtifacts: false
+    shell: ""
+    type: ""
+    workingDirectory: ""
+    yamlPath: null
+globalTimeout: 150
+jobID: 760ca7af-8f27-4f7b-9c55-83e40087cb10
+jobLabel:
+    - playwright-Junit
+    - win
+    - matrix
+key: '********'
+localHTTPProxy: ""
+ltOptions: {}
+matrix:
+    classname:
+        - Scenario1Test
+        - Scenario2Test
+        - Scenario3Test
+maxRetries: 1
+maxRetriesPreSteps: 0
+mergeArtifacts: true
+meta: {}
+onpremEnv: ""
+partialReports:
+    type: html
+    location: target/surefire-reports/html
+    frameworkName: extent
     email:
         to: []
         metaInfo: []
         linkValidity: 0
-        templatePath: ""
-    disableEmail: false
+    configPath: ""
+    configPathURL: ""
+platformConfig: null
+post:
+    - cat yaml/win/junit_hyperexecute_matrix_sample.yaml
+postDirectives:
+    commands:
+        - cat yaml/win/junit_hyperexecute_matrix_sample.yaml
+    shell: ""
+    workingDirectory: ""
+pre:
+    - npm install playwright@1.49.0 --save-exact
+    - mvn -Dmaven.repo.local=./.m2 -Dmaven.test.skip=true clean install
+preDirectives:
+    commands:
+        - npm install playwright@1.49.0 --save-exact
+        - mvn -Dmaven.repo.local=./.m2 -Dmaven.test.skip=true clean install
+    maxRetries: 0
+    shell: ""
+    workingDirectory: ""
+project:
+    id: 01M8M8K6K5WH5RKN88MEXXKR45
+    name: LambdaTest Default Project
+    type: custom
+projectpath: ""
+regionConfig:
+    storage:
+        enabled: false
+        name: ""
+        platform: azure
+        region: ""
+    vm: []
+report: true
+retryOnFailure: true
+runson: win
 slackChannel: ""
-whiteLabelProductTag: ""
+sourcePayload:
+    verifySSL: true
 sprofilePath: ""
-ltOptions: {}
-onpremEnv: ""
+storageType: ""
+testSuiteStep: 150
+testSuiteTimeout: 150
+testSuites:
+    - mvn `-Dplatname=win `-Dmaven.repo.local=./.m2 `-Dtest=$classname test surefire-report:report
+testType: playwright
+triggerMode: false
+triggerSource: CLI
+tunnelOpts:
+    testsPerTunnel: 10
+unzipPayload: false
+uploadArtefacts:
+    - email:
+        linkValidity: 0
+        metaInfo: []
+        to: []
+      name: Surefire Report
+      path:
+        - target/surefire-reports/**
+user: anuradhabartonde
+version: "0.1"
+waitForArtefactsUpload: false
+whiteLabelProductTag: ""

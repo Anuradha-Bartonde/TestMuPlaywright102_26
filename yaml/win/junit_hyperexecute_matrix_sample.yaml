@@ -8,7 +8,16 @@ runson: win
 retryOnFailure: true
 
 maxRetries: 1
-concurrency: 2
+concurrency: 3
+
+report: true
+partialReports:
+ location: target/surefire-reports/html
+ type: html
+ frameworkName: extent
+ 
+captureScreenRecordingForScenarios: true
+
 
 env:
   # PAT: ${{ .secrets.testKey }}
