@@ -10,36 +10,39 @@ import java.net.URLEncoder;
 public abstract class BaseTest {
 
   protected Driver createConnection(JsonObject cap) throws Exception {
-    
-try(Playwright playwright = Playwright.create()){
+    try {
+      Playwright playwright = Playwright.create();
       String caps = URLEncoder.encode(cap.toString(), "utf-8");
       String cdpUrl = "wss://cdp.lambdatest.com/playwright?capabilities=" + caps;
       Browser browser = playwright.chromium().connect(cdpUrl);
       Page page = browser.newPage();
-      return new Driver(browser,page);
-    }
-    catch (Exception e){
+      return new Driver(browser, page, playwright);
+    } catch (Exception e) {
       e.printStackTrace();
       throw e;
     }
   }
 
-  protected void closeConnection(Driver driver){
+  protected void closeConnection(Driver driver) {
     driver.getPage().close();
     driver.getBrowser().close();
+    driver.getPlaywright().close();
   }
 
   protected void setTestStatus(String status, String remark,Page page) {
     page.evaluate("_ => {}", "lambdatest_action: { \"action\": \"setTestStatus\", \"arguments\": { \"status\": \"" + status + "\", \"remark\": \"" + remark + "\"}}");
   }
 }
-class Driver{
+class Driver {
 
   private Browser browser;
   private Page page;
-  Driver(Browser browser, Page page){
+  private Playwright playwright;
+
+  Driver(Browser browser, Page page, Playwright playwright) {
     this.browser = browser;
     this.page = page;
+    this.playwright = playwright;
   }
 
   public Browser getBrowser() {
@@ -48,5 +51,9 @@ class Driver{
 
   public Page getPage() {
     return page;
+  }
+
+  public Playwright getPlaywright() {
+    return playwright;
   }
 }
