@@ -8,14 +8,13 @@ runson: win
 retryOnFailure: true
 
 maxRetries: 1
-concurrency: 3
+concurrency: 2
 
-report: true
 partialReports:
  location: target/surefire-reports/html
  type: html
  frameworkName: extent
- 
+
 captureScreenRecordingForScenarios: true
 
 
