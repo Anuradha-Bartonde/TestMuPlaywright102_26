@@ -22,7 +22,7 @@ public class Scenario1Test extends BaseTest {
 
   @Test
   @UseDataProvider(value = "getDefaultTestCapability", location = LTCapability.class)
-  public void TestScenario(JsonObject capability) {
+  public void TestScenario1(JsonObject capability) {
     Driver driver;
     Page page = null;
     try {
