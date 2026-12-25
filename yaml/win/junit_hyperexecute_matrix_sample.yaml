@@ -1,54 +1,35 @@
----
 version: 0.1
 globalTimeout: 150
 testSuiteTimeout: 150
 testSuiteStep: 150
-
 runson: win
 retryOnFailure: true
-
 maxRetries: 1
 concurrency: 2
-
-partialReports:
- location: target/surefire-reports/html
- type: html
- frameworkName: extent
-
-captureScreenRecordingForScenarios: true
-
-
 env:
-  # PAT: ${{ .secrets.testKey }}
-  TARGET_OS: Windows 10
-
+    # PAT: ${{ .secrets.testKey }}
+    TARGET_OS: Windows 10
 # Dependency caching for Windows
 cacheKey: '{{ checksum "pom.xml" }}'
 cacheDirectories:
-  - .m2
-
+    - .m2
 matrix:
-  classname: ["Scenario1Test","Scenario2Test","Scenario3Test"]
+    classname: ["Scenario1Test", "Scenario2Test", "Scenario3Test"]
 # shell: bash
 
 pre:
- # install playwright version to be used.
-  - npm install playwright@1.49.0 --save-exact
-  # Download and install packages in the .m2 folder.
-  # Skip execution of the tests in the pre step
-  - mvn -Dmaven.repo.local=./.m2 -Dmaven.test.skip=true clean install
-
+    # install playwright version to be used.
+    - npm install playwright@1.49.0 --save-exact
+    # Download and install packages in the .m2 folder.
+    # Skip execution of the tests in the pre step
+    - mvn -Dmaven.repo.local=./.m2 -Dmaven.test.skip=true clean install
 post:
-  - cat yaml/win/junit_hyperexecute_matrix_sample.yaml
-
+    - cat yaml/win/junit_hyperexecute_matrix_sample.yaml
 mergeArtifacts: true
-
 uploadArtefacts:
- - name: Surefire Report
-   path:
-    - target/surefire-reports/**
-
+    - name: Surefire Report
+      path:
+        - target/surefire-reports/**
 testSuites:
-  - mvn `-Dplatname=win `-Dmaven.repo.local=./.m2 `-Dtest=$classname test surefire-report:report
-
-jobLabel: [playwright-Junit, win, matrix] 
+    - mvn `-Dplatname=win `-Dmaven.repo.local=./.m2 `-Dtest=$classname test surefire-report:report
+jobLabel: [playwright-Junit, win, matrix]
